@@ -2,7 +2,7 @@ This tutorial demonstrates how to connect the TextImager server and the TextImag
 
 ### Requirements
 * Install TextImager-Server ([github](https://github.com/texttechnologylab/textimager-server))
-* Checkout TextImager-Client (branch mongo-client) ([github](https://github.com/texttechnologylab/textimager-client))
+* Checkout TextImager-Client (**switch to branch mongo-client**) ([github](https://github.com/texttechnologylab/textimager-client))
 
 ### TextImager-Client configuration
 1. modify RSA Path:
