@@ -30,4 +30,5 @@ This should print all available nodes in the swarm
 docker plugin install vieux/sshfs
 ```
 
+## Local Docker Registry
 
