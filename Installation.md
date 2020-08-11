@@ -78,10 +78,11 @@ This file contains everything about how to setup the TextImager stack.
 
 You need to modify the ```placement.constraings``` of the ```textimager-server``` as well as the agents ```textimager-agent-*```. Remove or add new agent blocks depending on your amount of servers.
 
-Update the ```sshcmd``` option of the two volumes.
+(Update the ```sshcmd``` option of the two volumes).
 
 ### Deploy the TextImager stack
 ```
+cd /path/to/textimager-server/
 docker stack deploy -c <(docker-compose -f stack.yml config) textimager
 ```
 You can check on the status of the stack with ```docker service ls``` and remove it again with ```docker stack rm textimager```. Check the running Docker containers on the workers with ```docker ps -a``` and view the logfile of the server: ```docker logs -f [id-of-textimager-server-container]```.
@@ -101,10 +102,10 @@ docker plugin install vieux/sshfs
 [Get Join token from head node](#join-swarm-with-workers-check-docker-ports-and-firewall)
 
 ### Allow connections to this registry
-Edit ```/etc/docker/daemon.json``` on all workers and add the following:
+Edit ```/etc/docker/daemon.json``` on all workers and add the following (replace "xxxxx" with ip-address of head-node):
 ```
 {
-    "insecure-registries": ["head-node:5000"]
+    "insecure-registries": ["xxxxx:5000"]
 }
 ```
 
@@ -113,4 +114,7 @@ Restart docker deamon
 service docker restart
 ```
 
-### Prepare stack.yml on [Head Node](#prepare-stackyml-file)
+### Update stack.yml
+1. go to head-node
+2. update stack.yml on [Head Node](#prepare-stackyml-file)
+3. deploy stack.yml on [Head Node](#deploy-the-textimager-stack)
