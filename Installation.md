@@ -1,4 +1,4 @@
-
+This manual describes how to install the head node and agents. If you have already installed the head-node, you can jump to [Agent](#agent).
 
 # Head Node
 ## Requierments
