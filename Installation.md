@@ -1,3 +1,5 @@
+
+
 # Head Node
 ## Requierments
 1. Docker
@@ -86,8 +88,9 @@ You can check on the status of the stack with ```docker service ls``` and remove
 
 # Agent
 ## Requierments (Agent)
-1. Docker
-2. sshfs plugin (https://github.com/vieux/docker-volume-sshfs)
+1. [docker](https://docs.docker.com/engine/install/)
+2. [docker-compose](https://docs.docker.com/compose/install/)
+3. sshfs plugin (https://github.com/vieux/docker-volume-sshfs)
 
 ## Installation
 #### Install docker plugin sshfs on every node
