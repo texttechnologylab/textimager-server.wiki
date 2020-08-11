@@ -99,7 +99,8 @@ You can check on the status of the stack with ```docker service ls``` and remove
 docker plugin install vieux/sshfs
 ```
 #### Get Swarm join token:
-[Get Join token from head node](#join-swarm-with-workers-check-docker-ports-and-firewall)
+1. go to head-node
+2. [Get Join token from head node](#join-swarm-with-workers-check-docker-ports-and-firewall)
 
 ### Allow connections to this registry
 Edit ```/etc/docker/daemon.json``` on all workers and add the following (replace "xxxxx" with ip-address of head-node):
