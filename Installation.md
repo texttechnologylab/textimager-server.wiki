@@ -1,11 +1,9 @@
-## Requierments (Head Node)
+# Head Node
+## Requierments
 1. Docker
 2. docker-compose
 3. sshfs plugin (https://github.com/vieux/docker-volume-sshfs)
 
-## Requierments (Agent)
-1. Docker
-2. sshfs plugin (https://github.com/vieux/docker-volume-sshfs)
 
 ## Installation
 ### Docker Swarm
@@ -17,7 +15,7 @@ This will initialize a swarm on the Head node. A join-token is printed.
 
 #### Join Swarm with workers (check docker ports and firewall)
 ```
-docker swarm join --token [join-token] [host]
+docker swarm join-token worker
 ```
 #### Verify swarm (on head node)
 ```
@@ -85,3 +83,31 @@ Update the ```sshcmd``` option of the two volumes.
 docker stack deploy -c <(docker-compose -f stack.yml config) textimager
 ```
 You can check on the status of the stack with ```docker service ls``` and remove it again with ```docker stack rm textimager```. Check the running Docker containers on the workers with ```docker ps -a``` and view the logfile of the server: ```docker logs -f [id-of-textimager-server-container]```.
+
+# Agent
+## Requierments (Agent)
+1. Docker
+2. sshfs plugin (https://github.com/vieux/docker-volume-sshfs)
+
+## Installation
+#### Install docker plugin sshfs on every node
+```
+docker plugin install vieux/sshfs
+```
+#### Get Swarm join token:
+[Get Join token from head node](#join-swarm-with-workers-check-docker-ports-and-firewall)
+
+### Allow connections to this registry
+Edit ```/etc/docker/daemon.json``` on all workers and add the following:
+```
+{
+    "insecure-registries": ["head-node:5000"]
+}
+```
+
+Restart docker deamon
+```
+service docker restart
+```
+
+### Prepare stack.yml on [Head Node](#prepare-stackyml-file)
